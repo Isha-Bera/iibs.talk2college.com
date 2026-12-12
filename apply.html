@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PMR7VWW5');</script>
+<!-- End Google Tag Manager -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- A paper form: stays white in dark-mode browsers instead of being recoloured. -->
+<meta name="color-scheme" content="only light">
+<title>Application Form | IIBS Bengaluru</title>
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="IIBS Application Form">
+<meta property="og:description" content="Fill in your admission application for IIBS Bengaluru online.">
+<link rel="icon" href="assets/iibs-logo.png" type="image/png">
+<link rel="stylesheet" href="assets/apply.css?v=6">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PMR7VWW5"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<!--
+  Wide screens and print show the pages of the paper form with fields laid over them.
+  --x --y --w --h are positions in a 924 x 1308 page; --n is the number of character boxes.
+  Narrow screens show the same fields as a normal single-column form.
+-->
+<main class="sheet">
+
+  <section class="done" id="done" hidden tabindex="-1">
+    <h3>Application submitted</h3>
+    <p>Thank you. Your reference number is <strong id="refNo"></strong>. Please note it down.</p>
+    <p>Keep a copy of your form for reference: use the button below and choose “Save as PDF” or print it. Sign the printed copy where indicated.</p>
+    <button type="button" class="btn" id="printBtn">Print / save a copy</button>
+  </section>
+
+  <noscript><p class="alert">Please enable JavaScript in your browser to fill in this form.</p></noscript>
+
+  <p class="hint">Fill in the form below and press <strong>Submit application</strong> at the end. <span class="key">Yellow fields</span> are compulsory.</p>
+
+  <form id="appForm" action="apply-submit.php" method="post" enctype="multipart/form-data" novalidate>
+    <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="hp_field" tabindex="-1" autocomplete="off"></label></div>
+
+    <!-- ===================================================== PAGE 1 -->
+    <section class="page">
+      <img class="bg" src="assets/img/apply/page1.webp" alt="" loading="lazy">
+
+      <header class="head flow">
+        <img src="assets/img/apply/logo.webp" alt="IIBS logo" class="head__logo" loading="lazy">
+        <h1>International Institute of Business Studies</h1>
+        <p>(Managed By Smt. B.Devi Educational &amp; Charitable Trust)<br>Approved by AICTE, Ministry of HRD, Government of India.</p>
+        <p><strong>BENGALURU</strong></p>
+        <h2>Application Form</h2>
+      </header>
+
+      <fieldset>
+        <legend>Personal Information</legend>
+
+        <label class="f photo" style="--x:667;--y:286;--w:153;--h:154">
+          <span class="t">Passport size photograph</span>
+          <span class="photo__box"><img id="photoPreview" alt="Your photograph" hidden><span id="photoHint" class="flow" data-hint>Tap to add your photograph<br>(3.5cm x 3.5cm)</span></span>
+          <input type="file" name="photo" id="photo" accept="image/jpeg,image/png" required>
+        </label>
+
+        <label class="f box" style="--x:223;--y:475;--w:608;--h:27;--n:23"><span class="t">Student’s Name</span><input name="name" maxlength="100" autocomplete="name" required></label>
+
+        <div class="choices" role="radiogroup" aria-label="Gender">
+          <span class="flow">Gender</span>
+          <label class="f pick" style="--x:223;--y:515;--w:27;--h:26"><input type="radio" name="gender" value="Male" required><span class="t">Male</span></label>
+          <label class="f pick" style="--x:250;--y:515;--w:26;--h:26"><input type="radio" name="gender" value="Female" required><span class="t">Female</span></label>
+        </div>
+
+        <label class="f box" style="--x:391;--y:518;--w:141;--h:19;--n:8"><span class="t">Date of Birth (DDMMYYYY)</span><input name="dob" inputmode="numeric" maxlength="8" pattern="\d{8}" data-error="Enter date of birth as DDMMYYYY, for example 05042003." data-digits required></label>
+        <label class="f box" style="--x:667;--y:517;--w:162;--h:21;--n:9"><span class="t">Marital Status</span><input name="marital_status" maxlength="20" required></label>
+
+        <label class="f line" style="--x:223;--y:552;--w:155;--h:21"><span class="t">Place of Birth</span><input name="birth_place" maxlength="80"></label>
+        <label class="f line" style="--x:468;--y:552;--w:133;--h:21"><span class="t">Nationality</span><input name="nationality" maxlength="60" value="Indian" required></label>
+        <label class="f line" style="--x:673;--y:552;--w:158;--h:21"><span class="t">Religion</span><input name="religion" maxlength="60"></label>
+        <label class="f line" style="--x:223;--y:591;--w:250;--h:21"><span class="t">Father’s Name</span><input name="father_name" maxlength="100" required></label>
+        <label class="f line" style="--x:649;--y:592;--w:182;--h:21"><span class="t">Father’s Occupation</span><input name="father_occupation" maxlength="100"></label>
+        <label class="f line" style="--x:223;--y:631;--w:250;--h:21"><span class="t">Mother’s Name</span><input name="mother_name" maxlength="100" required></label>
+        <label class="f line" style="--x:649;--y:632;--w:182;--h:21"><span class="t">Mother’s Occupation</span><input name="mother_occupation" maxlength="100"></label>
+        <label class="f line" style="--x:275;--y:672;--w:197;--h:21"><span class="t">Medical Disability (if any)</span><input name="disability" maxlength="150"></label>
+        <label class="f line" style="--x:589;--y:672;--w:242;--h:21"><span class="t">Blood Group</span><input name="blood_group" maxlength="10"></label>
+
+        <div class="aadhaar">
+          <span class="flow">Aadhaar Card No.</span>
+          <label class="f box" style="--x:223;--y:704;--w:106;--h:27;--n:4"><span class="t">Aadhaar digits 1 to 4</span><input name="aadhaar1" inputmode="numeric" maxlength="4" pattern="\d{4}" data-error="Aadhaar number must be 12 digits." data-digits></label>
+          <label class="f box" style="--x:337;--y:704;--w:106;--h:27;--n:4"><span class="t">Aadhaar digits 5 to 8</span><input name="aadhaar2" inputmode="numeric" maxlength="4" pattern="\d{4}" data-error="Aadhaar number must be 12 digits." data-digits></label>
+          <label class="f box" style="--x:452;--y:704;--w:106;--h:27;--n:4"><span class="t">Aadhaar digits 9 to 12</span><input name="aadhaar3" inputmode="numeric" maxlength="4" pattern="\d{4}" data-error="Aadhaar number must be 12 digits." data-digits></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Correspondence Address</legend>
+        <label class="f box" style="--x:223;--y:785;--w:608;--h:27;--n:23"><span class="t">Address</span><input name="c_address" maxlength="150" required></label>
+        <label class="f box" style="--x:223;--y:825;--w:608;--h:27;--n:23"><span class="t">Address line 2</span><input name="c_address2" maxlength="150"></label>
+        <label class="f box" style="--x:133;--y:869;--w:176;--h:18;--n:10"><span class="t">City</span><input name="c_city" maxlength="60" required></label>
+        <label class="f box" style="--x:409;--y:869;--w:229;--h:18;--n:13"><span class="t">State</span><input name="c_state" maxlength="60" required></label>
+        <label class="f box" style="--x:725;--y:869;--w:106;--h:18;--n:6"><span class="t">Pin</span><input name="c_pin" inputmode="numeric" maxlength="6" pattern="\d{6}" data-error="Pin must be 6 digits." data-digits required></label>
+        <label class="f box" style="--x:145;--y:909;--w:88;--h:18;--n:5"><span class="t">Phone: STD Code</span><input name="c_std" inputmode="numeric" maxlength="6" pattern="\d{2,6}" data-digits></label>
+        <label class="f box" style="--x:251;--y:909;--w:159;--h:18;--n:9"><span class="t">Phone Number</span><input name="c_phone" inputmode="numeric" maxlength="10" pattern="\d{5,10}" data-digits></label>
+        <label class="f box" style="--x:654;--y:909;--w:177;--h:18;--n:10"><span class="t">Mobile</span><input type="tel" name="c_mobile" inputmode="numeric" maxlength="10" pattern="[6-9]\d{9}" data-error="Enter a 10-digit mobile number." data-digits required></label>
+        <label class="f line" style="--x:158;--y:943;--w:360;--h:21"><span class="t">E-mail Id</span><input type="email" name="email" maxlength="150" autocomplete="email" required></label>
+        <label class="f box" style="--x:654;--y:948;--w:177;--h:18;--n:10"><span class="t">Alternate Mobile</span><input type="tel" name="alt_mobile" inputmode="numeric" maxlength="10" pattern="[6-9]\d{9}" data-error="Enter a 10-digit mobile number." data-digits></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Permanent Address</legend>
+        <label class="f extra check" style="--x:292;--y:1012;--w:300;--h:22"><input type="checkbox" name="same_address" id="sameAddress" value="1"> <span>Same as correspondence address</span></label>
+        <div id="permanent">
+          <label class="f box" style="--x:223;--y:1048;--w:608;--h:27;--n:23"><span class="t">Address</span><input name="p_address" maxlength="150" required></label>
+          <label class="f box" style="--x:223;--y:1088;--w:608;--h:27;--n:23"><span class="t">Address line 2</span><input name="p_address2" maxlength="150"></label>
+          <label class="f box" style="--x:133;--y:1132;--w:176;--h:18;--n:10"><span class="t">City</span><input name="p_city" maxlength="60" required></label>
+          <label class="f box" style="--x:409;--y:1132;--w:229;--h:18;--n:13"><span class="t">State</span><input name="p_state" maxlength="60" required></label>
+          <label class="f box" style="--x:725;--y:1132;--w:106;--h:18;--n:6"><span class="t">Pin</span><input name="p_pin" inputmode="numeric" maxlength="6" pattern="\d{6}" data-error="Pin must be 6 digits." data-digits required></label>
+          <label class="f box" style="--x:145;--y:1171;--w:88;--h:18;--n:5"><span class="t">Phone: STD Code</span><input name="p_std" inputmode="numeric" maxlength="6" pattern="\d{2,6}" data-digits></label>
+          <label class="f box" style="--x:251;--y:1171;--w:159;--h:18;--n:9"><span class="t">Phone Number</span><input name="p_phone" inputmode="numeric" maxlength="10" pattern="\d{5,10}" data-digits></label>
+          <label class="f box" style="--x:654;--y:1171;--w:177;--h:18;--n:10"><span class="t">Mobile</span><input type="tel" name="p_mobile" inputmode="numeric" maxlength="10" pattern="[6-9]\d{9}" data-error="Enter a 10-digit mobile number." data-digits></label>
+        </div>
+        <div class="choices" role="radiogroup" aria-label="Father's Gross Annual Income">
+          <span class="flow">Father’s Gross Annual Income</span>
+          <label class="f tick check" style="--x:438;--y:1212;--w:44;--h:17"><input type="radio" name="income" value="Less than 8 lakhs"> <span class="t">Less than 8 lakhs</span></label>
+          <label class="f tick check" style="--x:628;--y:1212;--w:44;--h:17"><input type="radio" name="income" value="Less than 15 lakhs"> <span class="t">Less than 15 lakhs</span></label>
+          <label class="f tick check" style="--x:788;--y:1212;--w:44;--h:17"><input type="radio" name="income" value="Above 16 lakhs"> <span class="t">Above 16 lakhs</span></label>
+        </div>
+      </fieldset>
+    </section>
+
+    <!-- ===================================================== PAGE 2 -->
+    <section class="page">
+      <img class="bg" src="assets/img/apply/page2.webp" alt="" loading="lazy">
+
+      <div class="flow">
+        <h4>Common for All Campuses</h4>
+        <ul>
+          <li>Incomplete forms will not be accepted.</li>
+          <li>Please keep a photocopy of the form, before submitting, as a ready reference.</li>
+          <li>Please inform the Admissions Office in case of any change in correspondence address or telephone number.</li>
+          <li>Selection to a particular Campus is at the discretion of the institute.</li>
+        </ul>
+      </div>
+
+      <fieldset>
+        <legend>This form is applicable for the following programmes</legend>
+        <label class="f line" style="--x:145;--y:321;--w:665;--h:20"><span class="t">I, Mr./Ms. (Name)</span><input id="nameEcho" readonly tabindex="-1"></label>
+        <p class="flow">am applying for the following programme.</p>
+        <div class="choices choices--col" role="radiogroup" aria-label="Programme">
+          <label class="f tick check" style="--x:83;--y:444;--w:44;--h:25"><input type="radio" name="programme" value="PGDM (Approved by AICTE)" required> <span class="t">1. PGDM (Approved by AICTE)</span></label>
+          <label class="f tick check" style="--x:83;--y:531;--w:44;--h:25"><input type="radio" name="programme" value="MBA (Bengaluru City University)" required> <span class="t">2. MBA (Bengaluru City University)</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Academic Record</legend>
+        <div class="tw">
+          <table>
+            <thead><tr><th>Examination Passed</th><th>Marks (% or CGPA)</th><th>Year</th><th>Stream</th><th>Institution</th><th>Board / University</th></tr></thead>
+            <tbody id="academic"></tbody>
+          </table>
+        </div>
+        <p class="flow note">If appearing for the final year / final semester graduation examination, please mention the month and year of the examination.</p>
+        <label class="f line" style="--x:131;--y:950;--w:180;--h:19"><span class="t">Month</span><input name="final_month" maxlength="20"></label>
+        <label class="f line" style="--x:415;--y:950;--w:122;--h:19"><span class="t">Year</span><input name="final_year" inputmode="numeric" maxlength="4" pattern="20\d{2}" data-digits></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Entrance Test Details</legend>
+        <div class="tw">
+          <table>
+            <thead><tr><th>Examination</th><th>Score</th><th>Registration No.</th><th>Date of Examination Taken</th></tr></thead>
+            <tbody id="tests"></tbody>
+          </table>
+        </div>
+        <label class="f line" style="--x:374;--y:1220;--w:464;--h:19"><span class="t">Other Test Exam, please specify (if applicable)</span><input name="other_test" maxlength="100"></label>
+      </fieldset>
+    </section>
+
+    <!-- ===================================================== PAGE 3 -->
+    <section class="page">
+      <img class="bg" src="assets/img/apply/page3.webp" alt="" loading="lazy">
+
+      <fieldset>
+        <legend>Work Experience</legend>
+        <div class="choices" role="radiogroup" aria-label="Work experience">
+          <span class="flow">Do you have any work experience?</span>
+          <label class="f pick check" style="--x:321;--y:157;--w:26;--h:26"><input type="radio" name="has_work" value="Yes" required> <span class="t">Yes</span></label>
+          <label class="f pick check" style="--x:347;--y:157;--w:27;--h:26"><input type="radio" name="has_work" value="No" required> <span class="t">No</span></label>
+        </div>
+        <div id="workBox" hidden>
+          <label class="f line" style="--x:235;--y:183;--w:180;--h:19"><span class="t">Total work experience (months)</span><input name="work_months" inputmode="numeric" maxlength="3" pattern="[1-9]\d{0,2}" data-digits required></label>
+          <div class="tw">
+            <table>
+              <thead><tr><th>Organisation</th><th>Designation</th><th>From (mm/yyyy)</th><th>To (mm/yyyy)</th></tr></thead>
+              <tbody id="work"></tbody>
+            </table>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Passport</legend>
+        <div class="choices" role="radiogroup" aria-label="Passport">
+          <span class="flow">Do you have a passport?</span>
+          <label class="f pick check" style="--x:253;--y:365;--w:27;--h:26"><input type="radio" name="has_passport" value="Yes" required> <span class="t">Yes</span></label>
+          <label class="f pick check" style="--x:280;--y:365;--w:27;--h:26"><input type="radio" name="has_passport" value="No" required> <span class="t">No</span></label>
+        </div>
+        <div id="passportBox" hidden>
+          <label class="f line" style="--x:175;--y:411;--w:151;--h:20"><span class="t">Passport No.</span><input name="passport_no" maxlength="20" required></label>
+          <label class="f line" style="--x:412;--y:411;--w:158;--h:20"><span class="t">Year of expiry</span><input name="passport_expiry" inputmode="numeric" maxlength="4" pattern="20\d{2}" data-digits></label>
+          <label class="f line" style="--x:640;--y:413;--w:189;--h:20"><span class="t">Issued at</span><input name="passport_place" maxlength="80"></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Activities and Achievements</legend>
+        <label class="f area" style="--x:81;--y:481;--w:761;--h:51"><span class="t">Extra curricular activities and interests</span><textarea name="activities" rows="2" maxlength="220"></textarea></label>
+        <label class="f area" style="--x:81;--y:583;--w:761;--h:51"><span class="t">Academic achievements</span><textarea name="academic_achievements" rows="2" maxlength="220"></textarea></label>
+        <label class="f area" style="--x:81;--y:685;--w:761;--h:51"><span class="t">Non academic achievements</span><textarea name="other_achievements" rows="2" maxlength="220"></textarea></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>How did you come to know about our Institution?</legend>
+        <div class="ticks" id="sources"></div>
+        <label class="f line" style="--x:713;--y:929;--w:112;--h:19"><span class="t">Others, please specify</span><input name="source_other" maxlength="100"></label>
+        <label class="f line" style="--x:283;--y:961;--w:553;--h:19"><span class="t">Preference of GD &amp; PI Centre</span><input name="gdpi_centre" maxlength="100"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Declaration by the Applicant</legend>
+        <p class="flow">I certify that all the information furnished in this application form for getting admission in IIBS are correct, complete and to best of my knowledge. I agree to abide by all the existing rules and regulations of the Institution. I also agree to abide by all the modified rules &amp; regulations of the Institution in future. I understand that withholding or giving false information will make me ineligible for admission in IIBS. I understand that the application fee and the programme fees paid to IIBS are neither refundable nor transferable under any circumstances.</p>
+        <label class="f extra check" style="--x:222;--y:1012;--w:520;--h:23"><input type="checkbox" name="agree_student" value="1" required> <span>I agree to this declaration and the terms and conditions</span></label>
+        <label class="f line" style="--x:130;--y:1173;--w:230;--h:23"><span class="t">Place</span><input name="student_place" maxlength="80" required></label>
+        <label class="f line" style="--x:130;--y:1210;--w:230;--h:23"><span class="t">Date</span><input name="student_date" maxlength="10" required></label>
+        <label class="f sign" style="--x:599;--y:1153;--w:220;--h:55">
+          <span class="t">Signature of the applicant</span>
+          <span class="sign__box"><img alt="Signature of the applicant" hidden><span data-hint>Upload signature image</span></span>
+          <input type="file" name="student_sign" accept="image/jpeg,image/png" required>
+        </label>
+      </fieldset>
+    </section>
+
+    <!-- ===================================================== PAGE 4 -->
+    <section class="page">
+      <img class="bg" src="assets/img/apply/page4.webp" alt="" loading="lazy">
+
+      <div class="flow">
+        <h4>Terms and Conditions</h4>
+        <ol>
+          <li>Admission will be made only after completion of written test, group discussion and interview.</li>
+          <li>Payment of fees should be made on or before the prescribed dates notified by the authority, failing which admission will be forfeited.</li>
+          <li>Amount once paid towards admission/program fees is neither refundable nor transferable under any circumstances.</li>
+          <li>All candidates are required and expected to follow the code of conduct, rules and regulations of the Institution in force from time to time.</li>
+          <li>Any act of academic dishonesty, misconduct, indiscipline, violence or damage caused to people/property of IIBS by any students will be considered/treated as an offence against the institute and such student will be expelled from IIBS.</li>
+          <li>The candidate must fulfill all academic requirements notified by the Institution authorities from time to time.</li>
+          <li>Misleading information or misrepresented facts will disqualify the applicant from admission into IIBS.</li>
+          <li>IIBS reserves the right to amend the rules at any given point of time.</li>
+          <li>In case of discontinuation of course in between under any circumstances, the student will have to pay all the semester fees.</li>
+          <li>IIBS has the sole discretion to alter or change the venue of test centre, dates of written test, group discussion and personal interview and pattern of the admission process without any prior notice or approval.</li>
+          <li>Jurisdiction for all disputes (if any) relating to the IIBS is Bangalore, Karnataka, India.</li>
+        </ol>
+      </div>
+
+      <fieldset>
+        <legend>Declaration by the Parents</legend>
+        <p class="flow">I have read the application in detail and have no objection to my Son/daughter taking admission to the IIBS management program. I also understand that the fees are to be paid in time and are subject to as per the decision of the management and the fees once paid are neither refundable or transferable under any circumstances. I also understand that in case my Son/Daughter discontinues the course in between, I am liable to pay the complete program fees.</p>
+        <label class="f extra check" style="--x:340;--y:709;--w:480;--h:24"><input type="checkbox" name="agree_parent" value="1" required> <span>I, the parent/guardian, agree to this declaration</span></label>
+        <label class="f line" style="--x:135;--y:865;--w:230;--h:23"><span class="t">Place</span><input name="parent_place" maxlength="80" required></label>
+        <label class="f line" style="--x:135;--y:912;--w:230;--h:23"><span class="t">Date</span><input name="parent_date" maxlength="10" required></label>
+        <label class="f sign" style="--x:556;--y:853;--w:220;--h:55">
+          <span class="t">Parent/Guardian signature</span>
+          <span class="sign__box"><img alt="Parent/Guardian signature" hidden><span data-hint>Upload signature image</span></span>
+          <input type="file" name="parent_sign" accept="image/jpeg,image/png" required>
+        </label>
+      </fieldset>
+    </section>
+
+    <div class="actions">
+      <p class="note">The details you enter, including your photograph, are sent to the IIBS admissions office and used to process your application.</p>
+      <p class="alert toast" id="formError" role="alert" hidden></p>
+      <button type="submit" class="btn" id="submitBtn">Submit application</button>
+    </div>
+  </form>
+
+  <footer class="foot">Need help? Call <a href="tel:+919477674220">+91 94776 74220</a> </footer>
+</main>
+<script src="assets/apply.js?v=6"></script>
+</body>
+</html>

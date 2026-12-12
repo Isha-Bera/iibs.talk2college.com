@@ -1,0 +1,8 @@
+# Student applications contain personal and ID details
+data/applications/
+# Private key that signs the brochure unlock cookie
+data/.download-key
+# Never put passwords or student data into git
+.env
+data/*.csv
+data/.rate/

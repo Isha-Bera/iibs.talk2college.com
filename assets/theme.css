@@ -1,0 +1,884 @@
+/* =====================================================================
+   THEME: navy + yellow, light hero with curved photo, icon strips,
+   navy placement panel. Style only; loaded after style.min.css.
+   To go back to the old look, remove the theme.css <link> in index.html.
+   ===================================================================== */
+:root{
+  --navy:#0b2a6b; --navy-d:#071d4e; --blue:#1746a8;
+  --gold:#ffc424; --gold-d:#f2b200; --gold-l:#fff3cf;
+  --ink:#14213f; --muted:#4f5d7e; --line:#e4ebf7;
+  --tint:#f6f9fe; --soft:#ecf3fd;
+  --r:14px; --shadow:0 10px 28px -16px rgba(11,42,107,.32);
+
+  /* icons (drawn in CSS, so the page text is untouched) */
+  --ic-trophy:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 2h12v2h4v3a5 5 0 0 1-4.600 4.980A6 6 0 0 1 13 15.900V18h3v2h1v2H7v-2h1v-2h3v-2.100a6 6 0 0 1-4.400-3.920A5 5 0 0 1 2 7V4h4V2zM4 6v1a3 3 0 0 0 2 2.830V6H4zm14 0v3.830A3 3 0 0 0 20 7V6h-2z'/%3E%3C/svg%3E");
+  --ic-chart:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 21v-7h4v7H3zm7 0V9h4v12h-4zm7 0V4h4v17h-4z'/%3E%3C/svg%3E");
+  --ic-brief:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 3h6a2 2 0 0 1 2 2v1h3a2 2 0 0 1 2 2v4H2V8a2 2 0 0 1 2-2h3V5a2 2 0 0 1 2-2zm0 3h6V5H9v1zM2 14h8v2h4v-2h8v5a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-5z'/%3E%3C/svg%3E");
+  --ic-users:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3Ccircle cx='4.500' cy='10' r='2.500'/%3E%3Ccircle cx='19.500' cy='10' r='2.500'/%3E%3Cpath d='M12 13c-4 0-6.500 2.200-6.500 5v2h13v-2c0-2.800-2.500-5-6.500-5zM4.500 14C2 14 0 15.500 0 17.600V19h3.500v-1c0-1.400.5-2.700 1.400-3.800zm15 0-.4 0c.9 1.100 1.400 2.400 1.400 3.800v1H24v-1.400c0-2.100-2-3.600-4.500-3.600z'/%3E%3C/svg%3E");
+  --ic-cap:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3 0 9l12 6 10-5v7h2V9L12 3zM5 13.500V17c0 1.700 3.100 3.500 7 3.500s7-1.800 7-3.500v-3.500L12 17l-7-3.500z'/%3E%3C/svg%3E");
+  --ic-award:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 1a8 8 0 1 1 0 16 8 8 0 0 1 0-16zm0 4.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7z'/%3E%3Cpath d='M6.500 15.500 5 23l7-3 7 3-1.500-7.500A9.900 9.900 0 0 1 12 18.500a9.900 9.900 0 0 1-5.500-3z'/%3E%3C/svg%3E");
+  --ic-star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m12 2 3 6.500 7 .8-5.200 4.800 1.400 7L12 17.500 5.800 21l1.400-7L2 9.300l7-.8L12 2z'/%3E%3C/svg%3E");
+  --ic-laptop:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 4h16a1 1 0 0 1 1 1v11H3V5a1 1 0 0 1 1-1zm1 2v8h14V6H5zM1 18h22v1a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-1z'/%3E%3C/svg%3E");
+  --ic-bank:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1 2 6v3h20V6L12 1zM4 11h3v7H4v-7zm6.500 0h3v7h-3v-7zM17 11h3v7h-3v-7zM2 20h20v3H2v-3z'/%3E%3C/svg%3E");
+  --ic-check:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 1a11 11 0 1 1 0 22 11 11 0 0 1 0-22zm5.300 8.200-1.800-1.800-5 5-2-2-1.800 1.800 3.800 3.800 6.800-6.800z'/%3E%3C/svg%3E");
+}
+
+/* ---------- type ---------- */
+h1,h2,h3,.stats strong,.prog__fee strong,.band strong,.place__big strong,.hl strong,.float-badge strong,.sch-h,.sch-amt,.record__row strong{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;letter-spacing:-.015em}
+
+/* ---------- top bar + header ---------- */
+.topbar{background:var(--navy-d)}
+.header{border-bottom:0;box-shadow:0 4px 18px -14px rgba(11,42,107,.5)}
+.header__in{padding-top:8px;padding-bottom:8px}
+.nav a{font-weight:700;color:var(--navy);padding:4px 0;border-bottom:2px solid transparent}
+.nav a:hover{color:var(--navy);border-bottom-color:var(--gold)}
+
+/* ---------- buttons ---------- */
+.btn--accent{background:var(--gold);color:#0b1f4d;box-shadow:0 8px 18px -10px rgba(242,178,0,.9)}
+.btn--accent:hover{background:var(--gold-d)}
+.btn--primary{background:var(--navy);color:#fff}
+.btn--primary:hover{background:var(--blue)}
+
+/* ---------- hero: light left side, curved campus photo on the right ---------- */
+.hero{background:linear-gradient(105deg,#eef4fd 0%,#f8fbff 45%,#fff 100%);color:var(--ink);padding:30px 0}
+.hero__bg,.hero__shade{position:absolute;top:0;bottom:0;right:0;left:auto;height:100%;border-radius:0;border-top-left-radius:24% 78%;border-bottom-left-radius:13% 22%}
+.hero__bg{width:56%;object-fit:cover;object-position:center;z-index:-1}
+.hero__shade{width:calc(56% + 11px);z-index:-2;background:var(--gold)}
+.hero__in{grid-template-columns:minmax(0,1fr) 370px;gap:36px}
+.hero__copy{max-width:450px}
+.hero h1{color:var(--navy);font-size:clamp(1.9rem,3.6vw,3rem);line-height:1.12;margin-bottom:0}
+.hero h1 em{color:var(--navy);font-size:1.04em}
+.hero h1::after{content:"";display:block;width:84px;height:5px;border-radius:5px;background:var(--gold);margin-top:16px}
+.hero .ticks{margin:18px 0 22px}
+.hero .ticks li{color:var(--ink);font-size:15.5px;font-weight:600;margin-bottom:9px}
+.hero .ticks b{color:var(--navy);font-weight:800}
+.hero__ctas .btn{padding:13px 26px;font-size:15px}
+.formcard{border-top-color:var(--gold);box-shadow:0 26px 54px -22px rgba(7,29,78,.5)}
+
+/* ---------- number strip with icons ---------- */
+.stats{margin-top:0;padding-top:20px;background:#fff}
+.stats__in{background:var(--soft);border:0;box-shadow:none;border-radius:16px;padding:18px 8px}
+.stats__in>div{border-right-color:#cfdcf2}
+.stats__in>div::before{content:"";display:block;width:30px;height:30px;margin:0 auto 8px;background:var(--navy);-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.stats__in>div:nth-child(1){--ic:var(--ic-trophy)}
+.stats__in>div:nth-child(2){--ic:var(--ic-chart)}
+.stats__in>div:nth-child(3){--ic:var(--ic-brief)}
+.stats__in>div:nth-child(4){--ic:var(--ic-users)}
+.stats__in>div:nth-child(5){--ic:var(--ic-cap)}
+.stats__in>div:nth-child(6){--ic:var(--ic-award)}
+.stats strong{color:var(--navy)}
+.stats span{color:var(--ink);font-weight:700}
+
+/* ---------- accreditations ---------- */
+.trust{margin-top:0;padding-top:0;border-bottom:0}
+.trust__lead{color:var(--navy)}
+.accred li{border-color:var(--line);box-shadow:var(--shadow);border-radius:12px}
+
+/* ---------- section rhythm + headings with the yellow bar ---------- */
+.section{padding:34px 0}
+.section--tint{background:var(--tint)}
+.h2{color:var(--navy)}
+.h2::before{content:"";display:block;width:46px;height:4px;border-radius:4px;background:var(--gold);margin-bottom:12px}
+.head{text-align:center}
+.head .h2{margin-left:auto;margin-right:auto}
+.head .h2::before{margin-left:auto;margin-right:auto}
+.head .muted{margin-left:auto;margin-right:auto}
+
+/* ---------- about: photo left, ticked features right ---------- */
+.media{border-radius:14px}
+.float-badge{background:var(--gold);border-radius:12px}
+#why .feature-list{grid-template-columns:1fr 1fr;gap:18px 20px}
+#why .feature-list li{gap:11px}
+#why .ico{width:26px;height:26px;border-radius:50%;background:var(--gold);color:var(--navy);margin-top:1px}
+#why .ico .i{width:15px;height:15px;stroke-width:2.4}
+#why .feature-list h3{color:var(--navy)}
+
+/* ---------- highlight cards, centred with icons ---------- */
+.hl{margin-top:30px;gap:16px}
+.hl>div{text-align:center;border-radius:12px;padding:18px 14px}
+.hl>div::before{content:"";display:block;width:36px;height:36px;margin:0 auto 10px;background:var(--navy);-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.hl>div:nth-child(1){--ic:var(--ic-bank)}
+.hl>div:nth-child(2){--ic:var(--ic-users)}
+.hl>div:nth-child(3){--ic:var(--ic-award)}
+.hl>div:nth-child(4){--ic:var(--ic-star)}
+.hl>div:nth-child(5){--ic:var(--ic-chart)}
+.hl>div:nth-child(6){--ic:var(--ic-cap)}
+.hl>div:nth-child(7){--ic:var(--ic-laptop)}
+.hl>div:nth-child(8){--ic:var(--ic-check)}
+.hl span{color:var(--ink);font-weight:600;display:block;line-height:1.45}
+
+/* ---------- cards ---------- */
+.card{border-radius:14px}
+.prog,.spec{border-top-width:4px}
+.tag--gold{background:var(--gold-l);color:#6f4d00}
+.prog__fee{background:var(--soft)}
+.fees th{background:var(--navy)}
+.fees tr.total td{background:var(--gold-l)}
+.sch-table th{background:var(--navy)}
+.sch-h{color:var(--navy);padding-left:12px;border-left:4px solid var(--gold);line-height:1.25}
+.pills li,.chips li{background:var(--soft);border-color:#d9e4f6}
+
+/* ---------- placements: navy panel with trophy, logos in white boxes ---------- */
+.section--navy{background:#fff}
+#placements>.wrap{position:relative;max-width:1100px;width:calc(100% - 24px);padding:28px;border-radius:18px;background:radial-gradient(700px 300px at 90% 0,#1b4aa8 0%,transparent 65%),linear-gradient(135deg,var(--navy),var(--navy-d))}
+#placements .head{text-align:left;margin-bottom:18px}
+#placements .head .h2,#placements .head .h2::before{margin-left:0}
+#placements .place{margin-bottom:28px;gap:14px}
+.place__big{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);border-radius:12px}
+.place__big strong{color:var(--gold)}
+.logos__title{color:#fff;text-align:center;letter-spacing:.1em}
+#placements .logos{background:#fff;border-radius:14px;padding:14px;gap:10px;margin:0}
+#placements .logos li{border:1px solid #e8eef9;border-radius:10px}
+#placements .logos__title--more{margin-top:22px}
+@media(min-width:900px){
+  #placements>.wrap::before{content:"";position:absolute;left:30px;top:30px;width:150px;height:165px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 176'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23ffe27a'/%3E%3Cstop offset='.5' stop-color='%23ffc424'/%3E%3Cstop offset='1' stop-color='%23d58f00'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='none' stroke='url(%23g)' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M42 140C16 126 6 98 12 62M118 140c26-14 36-42 30-78'/%3E%3C/g%3E%3Cg fill='url(%23g)'%3E%3Cpath d='M12 62c-9-5-12-14-9-22 9 4 13 12 9 22zM11 86c-10-2-15-10-15-18 10 1 16 8 15 18zM17 108c-10 1-18-5-20-13 10-2 18 3 20 13zM29 128c-9 5-18 2-23-5 9-5 18-3 23 5zM148 62c9-5 12-14 9-22-9 4-13 12-9 22zM149 86c10-2 15-10 15-18-10 1-16 8-15 18zM143 108c10 1 18-5 20-13-10-2-18 3-20 13zM131 128c9 5 18 2 23-5-9-5-18-3-23 5z'/%3E%3Cpath d='M46 24h68v34c0 24-15 42-34 42S46 82 46 58V24z'/%3E%3Cpath d='M46 34H30v10c0 16 9 27 22 29l-2-10c-7-3-11-10-11-19v-1h8zM114 34h16v10c0 16-9 27-22 29l2-10c7-3 11-10 11-19v-1h-8z'/%3E%3Crect x='73' y='98' width='14' height='26'/%3E%3Cpath d='M60 122h40l5 16H55z'/%3E%3Crect x='46' y='138' width='68' height='16' rx='3'/%3E%3C/g%3E%3Cpath fill='%23fff6cf' d='m80 39 6 13 14 2-10 10 2 14-12-7-12 7 2-14-10-10 14-2z'/%3E%3C/svg%3E")}
+  #placements .head,#placements .place{margin-left:180px}
+}
+
+/* ---------- gallery ---------- */
+.g{border-radius:12px}
+
+/* ---------- testimonials ---------- */
+.quote{text-align:left}
+.quote::before{color:var(--navy);opacity:.18}
+.quote .av{width:50px;height:50px;border:3px solid var(--gold);background:var(--navy)}
+
+/* ---------- admission: soft blue panel ---------- */
+#admission .head{text-align:left;margin-bottom:0}
+#admission .admit .card{background:var(--soft);border:0;box-shadow:none;border-radius:16px;padding:26px}
+#admission .admit h3{color:var(--navy)}
+#admission .admit h3 .i{color:var(--navy)}
+#admission .list li::marker{color:var(--gold-d)}
+
+/* ---------- FAQ ---------- */
+#faq .h2{max-width:none}
+.faq{border:1px solid #edf1fa;border-radius:10px;box-shadow:0 6px 16px -12px rgba(11,42,107,.35)}
+.faq summary{color:var(--navy)}
+.faq summary::after{color:var(--navy)}
+.faq[open]{border-left:4px solid var(--gold)}
+
+/* ---------- final call to action ---------- */
+.cta{background:#fff;padding:34px 0}
+.cta__in{width:calc(100% - 24px);padding:32px;border-radius:18px;background:linear-gradient(135deg,var(--navy),var(--navy-d))}
+
+/* ---------- footer ---------- */
+.footer{background:linear-gradient(160deg,#0b2760,#071a45);border-top:4px solid var(--gold)}
+.footer h3{font-weight:800}
+.footer a{text-decoration:none}
+.footer a:hover{color:var(--gold)}
+
+/* ---------- tablets ---------- */
+@media(max-width:1020px){
+  .hero{padding:0 0 28px}
+  .hero__bg,.hero__shade{position:relative;inset:auto;display:block;width:100%;border-radius:0;border-bottom-left-radius:50% 26px;border-bottom-right-radius:50% 26px}
+  .hero__bg{height:200px;z-index:0}
+  .hero__shade{height:34px;margin-top:-28px;z-index:-1}
+  .hero__in{grid-template-columns:1fr;margin-top:18px;gap:22px}
+  .hero__copy{max-width:none}
+}
+
+/* ---------- phones ---------- */
+@media(max-width:640px){
+  .hero{padding:0 0 20px}
+  .hero__bg{height:130px}
+  .hero__in{margin-top:10px;gap:14px}
+  .hero h1{font-size:1.5rem}
+  .hero h1::after{width:56px;height:4px;margin:8px 0 4px}
+  .stats{padding-top:12px}
+  .stats__in{padding:14px 8px}
+  .stats__in>div::before{width:24px;height:24px;margin-bottom:5px}
+  .section{padding:34px 0}
+  #why .feature-list{grid-template-columns:1fr}
+  #placements>.wrap{width:calc(100% - 16px);padding:18px 12px}
+  #placements .logos{padding:8px;gap:8px}
+  .cta{padding:20px 0}
+  .cta__in{width:calc(100% - 16px);padding:22px 14px}
+}
+
+/* phones: accreditations two per row; slider dots clear of the recruiter title */
+@media(max-width:640px){
+  .accred li{flex-basis:calc((100% - 12px)/2)}
+}
+@media(max-width:760px){
+  #placements .place{margin-bottom:-8px}
+  #placements .dots{margin:0 0 20px}
+}
+
+/* headings on dark background stay white */
+.h2.h2--light{color:#fff}
+/* FAQ heading centred like the other sections */
+#faq .h2{text-align:center;margin-bottom:20px}
+#faq .h2::before{margin-left:auto;margin-right:auto}
+
+
+/* =====================================================================
+   POLISH: richer hero, floating number card, tinted programme cards,
+   tick lists, icon circles, gentle hover effects. Style only.
+   ===================================================================== */
+
+/* ---------- hero ---------- */
+.hero{padding:34px 0 72px;background:radial-gradient(520px 300px at 8% 0,#dce9ff 0%,transparent 70%),radial-gradient(420px 260px at 30% 100%,#fff1c7 0%,transparent 70%),linear-gradient(105deg,#eef4fd,#fbfdff)}
+.hero__copy{max-width:480px;position:relative}
+/* "PGDM | MBA" sits as a navy label above the big line */
+.hero h1{font-size:15px;letter-spacing:.14em;line-height:1.1;color:var(--navy)}
+.hero h1 em{display:block;margin-top:14px;font-size:clamp(2.3rem,4.4vw,3.5rem);line-height:1.08;letter-spacing:-.025em;background:linear-gradient(95deg,var(--navy) 35%,#2158c9);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
+.hero h1::after{width:96px;height:6px;margin-top:14px;background:linear-gradient(90deg,var(--gold) 70%,transparent 70%,transparent 78%,var(--gold) 78%)}
+.hero .ticks{display:grid;gap:10px;justify-items:start;margin:20px 0 24px}
+.hero .ticks li{margin:0;padding:10px 18px 10px 46px;background:rgba(255,255,255,.92);border:1px solid #e3ebf9;border-radius:999px;box-shadow:0 8px 20px -14px rgba(11,42,107,.45);font-size:14.5px}
+.hero .ticks li::before{left:12px;top:50%;margin-top:-11px;width:22px;height:22px;background:var(--gold)}
+.hero__ctas .btn{padding:14px 30px}
+
+/* ---------- number card floating over the hero ---------- */
+.stats{margin-top:-40px;padding-top:0;background:transparent}
+.stats__in{background:#fff;border:1px solid var(--line);box-shadow:0 26px 50px -26px rgba(11,42,107,.45);border-bottom:4px solid var(--gold);border-radius:18px;padding:20px 8px 16px}
+.stats__in>div{position:relative;border-right-color:#e1e9f7}
+.stats__in>div::before{width:50px;height:50px;border-radius:50%;background:var(--gold-l);-webkit-mask:none;mask:none;margin-bottom:10px}
+.stats__in>div::after{content:"";position:absolute;top:17px;left:50%;width:26px;height:26px;margin-left:-13px;background:var(--navy);-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.stats strong{font-size:1.55rem}
+.stats span{color:var(--muted)}
+
+/* ---------- accreditations ---------- */
+.trust__in{padding-top:28px}
+.trust__lead{display:flex;align-items:center;justify-content:center;gap:14px}
+.trust__lead::before,.trust__lead::after{content:"";width:44px;height:3px;border-radius:3px;background:var(--gold)}
+.accred li:hover{border-color:var(--gold);box-shadow:0 16px 28px -18px rgba(11,42,107,.5)}
+
+/* ---------- headings ---------- */
+.section{padding:46px 0}
+.h2{font-size:clamp(1.6rem,3vw,2.3rem)}
+.h2::before{width:58px;height:5px;background:linear-gradient(90deg,var(--gold) 68%,transparent 68%,transparent 80%,var(--gold) 80%)}
+
+/* ---------- about ---------- */
+#why .split__media::before{content:"";position:absolute;left:-18px;bottom:6px;width:130px;height:130px;background:radial-gradient(#c3d4f3 2.4px,transparent 2.8px) 0 0/18px 18px;z-index:-1}
+#why .split__media{isolation:isolate}
+#why .feature-list li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow);gap:10px}
+
+/* ---------- highlight cards ---------- */
+.hl>div{position:relative;padding:20px 14px 18px;border-bottom:4px solid #dfe8f8;transition:transform .2s,border-color .2s,box-shadow .2s}
+.hl>div:hover{transform:translateY(-5px);border-bottom-color:var(--gold);box-shadow:0 20px 34px -22px rgba(11,42,107,.55)}
+.hl>div::before{width:62px;height:62px;border-radius:50%;background:var(--soft);-webkit-mask:none;mask:none;margin-bottom:12px;transition:background-color .2s}
+.hl>div::after{content:"";position:absolute;top:35px;left:50%;width:32px;height:32px;margin-left:-16px;background:var(--navy);-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.hl>div:hover::before{background:var(--gold)}
+
+/* ---------- tick lists ---------- */
+.list{list-style:none;padding-left:0}
+.list li{position:relative;padding-left:27px}
+.list li::before{content:"";position:absolute;left:0;top:.25em;width:17px;height:17px;background:var(--gold-d);-webkit-mask:var(--ic-check) center/contain no-repeat;mask:var(--ic-check) center/contain no-repeat}
+
+/* ---------- programme + specialisation cards ---------- */
+.prog,.spec{--wash:#eaf1fe;background:linear-gradient(180deg,var(--wash) 0,#fff 130px);border-top-width:6px;transition:transform .2s,box-shadow .2s}
+.prog--alt,.spec--alt{--wash:#fff3d2}
+.prog--mba,.spec--mba{--wash:#e4f5ec}
+.prog:hover,.spec:hover{transform:translateY(-6px);box-shadow:0 28px 44px -26px rgba(11,42,107,.5)}
+.prog .tag--gold{background:var(--gold);color:#0b1f4d;align-self:flex-start}
+.prog .band{background:#fff8e3;border:1px dashed #e9c456}
+.prog__fee{background:linear-gradient(135deg,var(--navy),var(--navy-d));border-radius:14px}
+.prog__fee span{color:#b9cbf3}
+.prog__fee strong{color:var(--gold)}
+.prog__fee small{color:#d5e0f8}
+.spec .pills li{background:#fff;border-color:#cfdcf3}
+.spec__note{background:var(--soft)}
+
+/* ---------- fee table ---------- */
+.table-wrap{border-radius:18px;border-color:#dbe5f6}
+.fees th{padding-top:17px;padding-bottom:17px}
+.fees thead tr{border-bottom:4px solid var(--gold)}
+.fees tbody tr:not(.total):not(.sub):hover td{background-color:#f4f8ff}
+.fees tr.total td{font-size:1.06em}
+.fees tr.sub td{background:var(--soft);color:var(--navy)}
+
+/* ---------- scholarships ---------- */
+#scholarships .card{border-top:4px solid var(--navy)}
+.sch-h{border-left-width:6px}
+
+/* ---------- placements ---------- */
+#placements>.wrap{box-shadow:0 34px 60px -34px rgba(7,29,78,.75)}
+.place__big{transition:transform .2s,background-color .2s}
+.place__big:hover{transform:translateY(-4px);background:rgba(255,255,255,.15)}
+#placements .logos li{transition:transform .18s,box-shadow .18s,border-color .18s}
+#placements .logos li:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 10px 18px -10px rgba(11,42,107,.45)}
+
+/* ---------- gallery + chips ---------- */
+.g{box-shadow:0 18px 30px -22px rgba(11,42,107,.6)}
+.g figcaption{padding:34px 14px 12px}
+.g figcaption::before{content:"";display:block;width:28px;height:3px;border-radius:3px;background:var(--gold);margin-bottom:6px}
+.pills:not(.pills--plain){justify-content:center}
+
+/* ---------- global exposure + campus addresses ---------- */
+#global .card,#location .campus-grid .card{border-left:5px solid var(--gold)}
+#global .card h3{color:var(--navy)}
+.chips li{transition:background-color .15s,border-color .15s}
+.chips li:hover{background:var(--gold-l);border-color:var(--gold)}
+
+/* ---------- testimonials ---------- */
+.quote{border-top:4px solid var(--gold);transition:transform .2s,box-shadow .2s}
+.quote:hover{transform:translateY(-5px);box-shadow:0 24px 38px -24px rgba(11,42,107,.5)}
+.quote::before{top:34px;color:var(--gold-d);opacity:.4}
+.quote figcaption{border-top:1px solid var(--line);padding-top:14px}
+
+/* ---------- admission ---------- */
+#admission .admit .card{background:linear-gradient(135deg,#e8f0fd,#f4f8ff);padding:28px}
+#admission .admit h3{font-size:1.5rem;margin-bottom:18px}
+#admission .admit .list{margin:0;column-gap:16px}
+#admission .admit .list li{background:#fff;border-radius:12px;padding:13px 16px 13px 44px;margin-bottom:12px;box-shadow:0 8px 18px -14px rgba(11,42,107,.5)}
+#admission .admit .list li::before{left:15px;top:16px}
+
+/* ---------- FAQ ---------- */
+#faq>.wrap{max-width:900px}
+.faq{border-radius:12px;transition:box-shadow .2s,border-color .2s}
+.faq:hover{border-color:#cbdaf5;box-shadow:0 12px 22px -14px rgba(11,42,107,.45)}
+.faq summary{align-items:center}
+.faq summary::after{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--soft);font-size:1.2rem}
+.faq[open] summary::after{background:var(--gold)}
+
+/* ---------- final call to action ---------- */
+.cta__in{position:relative;overflow:hidden;isolation:isolate;box-shadow:0 34px 60px -34px rgba(7,29,78,.75)}
+.cta__in::before{content:"";position:absolute;z-index:-1;left:-190px;bottom:-235px;width:320px;height:320px;border-radius:50%;border:44px solid rgba(255,196,36,.16)}
+
+/* ---------- footer ---------- */
+.footer h3::after{content:"";display:block;width:28px;height:3px;border-radius:3px;background:var(--gold);margin-top:6px}
+.social{flex-direction:row;flex-wrap:wrap;gap:8px}
+.footer .social a{padding:6px 14px;border:1px solid rgba(255,255,255,.22);border-radius:999px}
+.footer .social a:hover{background:var(--gold);border-color:var(--gold);color:#0b1f4d}
+
+/* footnotes centred under their cards */
+#programs .note,#testimonials .note{text-align:center;margin-left:auto;margin-right:auto}
+
+/* ---------- tablets + phones ---------- */
+@media(max-width:1020px){
+  .hero{padding:0 0 60px}
+  .hero__copy{max-width:none}
+}
+@media(max-width:640px){
+  .hero{padding:0 0 46px}
+  .hero h1{font-size:12px}
+  .hero h1 em{display:block;margin-top:7px;font-size:1.75rem}
+  .hero h1::after{width:64px;height:4px;margin:8px 0 2px}
+  .hero .ticks{display:none}   /* keep the form in view straight away */
+  .stats{margin-top:-30px}
+  .stats__in{padding:14px 8px 10px}
+  .stats__in>div::before{width:40px;height:40px;margin-bottom:6px}
+  .stats__in>div::after{top:14px;width:20px;height:20px;margin-left:-10px}
+  .stats strong{font-size:1.25rem}
+  .section{padding:38px 0}
+  #why .split__media::before{display:none}
+  #admission .admit .card{padding:18px 12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hl>div,.prog,.spec,.quote,.place__big,#placements .logos li{transition:none}
+  .hl>div:hover,.prog:hover,.spec:hover,.quote:hover,.place__big:hover,#placements .logos li:hover{transform:none}
+}
+
+/* phones: swipe rows must start at the first item (centring hid the first two numbers) */
+@media(max-width:760px){.swipe.wrap{justify-content:flex-start}}
+
+/* ---------- shorter hero ---------- */
+@media(min-width:1021px){
+  .hero{padding:14px 0 50px}
+  .hero h1{font-size:13px}
+  .hero h1 em{margin-top:7px;font-size:clamp(2rem,3.3vw,2.7rem)}
+  .hero h1::after{height:5px;margin-top:8px}
+  .hero .ticks{gap:6px;margin:12px 0 14px}
+  .hero .ticks li{padding-top:4px;padding-bottom:4px;font-size:13.5px}
+  .hero .ticks li::before{width:19px;height:19px;margin-top:-9.5px;font-size:11px}
+  .hero__ctas .btn{padding:9px 22px;font-size:14px}
+  .hero .formcard{padding:9px 18px 10px;border-top-width:4px}
+  .hero .brochure-btn{padding:4px 12px;margin-bottom:6px;font-size:12.5px}
+  .hero .progress{height:5px;margin-bottom:5px}
+  .hero .formcard__badge{margin-bottom:2px;padding:2px 10px;font-size:10.5px}
+  .hero .lead-form label{margin-bottom:4px;font-size:12px;line-height:1.35}
+  .hero .lead-form input[type=text],.hero .lead-form input[type=tel],.hero .lead-form input[type=email],.hero .lead-form select{padding:5px 12px;font-size:14px}
+  .hero .lead-form .consent{font-size:11.5px!important;line-height:1.35}
+  .hero .lead-form .btn--accent{min-height:38px;padding:6px 20px;font-size:14px}
+  .hero .perks{margin-top:5px;font-size:11.5px}
+  .stats{margin-top:-36px}
+  .stats__in{padding:14px 8px 10px}
+  .stats__in>div::before{width:42px;height:42px;margin-bottom:6px}
+  .stats__in>div::after{top:14px;width:22px;height:22px;margin-left:-11px}
+}
+@media(max-width:1020px){.hero__bg{height:150px}.hero{padding-bottom:50px}}
+@media(max-width:640px){.hero__bg{height:96px}.hero{padding-bottom:42px}}
+
+
+/* =====================================================================
+   COMPACT: every section a little smaller. Delete this block to go back.
+   ===================================================================== */
+@media(min-width:641px){
+  .section{padding:26px 0}
+  .head{margin-bottom:16px}
+  .h2{font-size:clamp(1.35rem,2.2vw,1.75rem);margin-bottom:6px}
+  .h2::before{width:46px;height:4px;margin-bottom:8px}
+  .head .muted{font-size:13.5px;line-height:1.5}
+  .card{padding:15px 16px}
+  .note{margin-top:12px;font-size:12.5px}
+
+  /* accreditations */
+  .trust__in{padding:18px 16px 4px}
+  .trust__lead{margin-bottom:10px;font-size:11px}
+  .accred li{padding:7px 6px;gap:4px}
+  .accred__logo{height:42px}
+  .accred__logo img{max-height:38px}
+  .accred__logo--icon .i{width:24px;height:24px;padding:6px}
+  .accred__txt{font-size:11px}
+
+  /* about */
+  #why .split{gap:40px}
+  #why .split>div:last-child>.muted{font-size:13.5px;line-height:1.55;margin-bottom:0}
+  #why .feature-list{margin:12px 0 14px;gap:10px}
+  #why .feature-list li{padding:10px 11px}
+  #why .feature-list h3{font-size:.9rem}
+  #why .feature-list p{font-size:12.5px;line-height:1.45}
+  #why .btn{padding:9px 20px;font-size:13px}
+  .float-badge{padding:8px 13px}
+  .float-badge strong{font-size:1.5rem}
+  .hl{margin-top:18px;gap:12px}
+  .hl>div{padding:12px 10px 10px}
+  .hl>div::before{width:42px;height:42px;margin-bottom:6px}
+  .hl>div::after{top:22px;width:22px;height:22px;margin-left:-11px}
+  .hl strong{font-size:1.1rem;margin-bottom:2px}
+  .hl span{font-size:12px;line-height:1.4}
+
+  /* programmes + specialisations */
+  #programs .grid2,#specializations .grid2{gap:16px}
+  #programs .prog h3,.spec h3{font-size:1.15rem;margin-bottom:6px}
+  .prog__top{margin-bottom:6px}
+  #programs .prog>p{font-size:13px;line-height:1.5;margin-bottom:10px}
+  #programs .prog .list{margin-bottom:10px}
+  .list li,.spec .list li{font-size:13px;line-height:1.45;margin-bottom:4px}
+  .list li::before{top:.15em;width:15px;height:15px}
+  .band{padding:5px 11px;margin-bottom:7px;font-size:12px}
+  .band strong{font-size:.98rem}
+  .prog__fee{padding:8px 12px;margin-bottom:10px;border-radius:11px}
+  .prog__fee span{font-size:10.5px}
+  #programs .prog__fee strong{font-size:1.2rem}
+  .prog__fee small{font-size:11.5px}
+  #programs .btn,#specializations .btn{padding:8px 18px;font-size:13px}
+  .spec h3 small{font-size:.7rem}
+  .spec .pills{gap:6px;margin:0}
+  .spec .pills li{font-size:11.5px;padding:3px 9px}
+  .spec__note{font-size:12px;padding:7px 10px;margin-bottom:10px}
+
+  /* fee table */
+  .fees{font-size:13px}
+  .fees th{padding:10px 16px;font-size:12.5px}
+  .fees td{padding:6px 16px}
+  .fees tr.sub td{font-size:11px}
+
+  /* scholarships */
+  .sch-h{font-size:1.05rem;margin:14px 0 10px}
+  .sch-grid{gap:16px;margin-bottom:12px}
+  .sch-grid--prime>.sch-h{margin:8px 0 -6px}
+  .sch-stack{gap:12px}
+  #scholarships .card h3,#global .card h3{font-size:1rem;margin-bottom:5px}
+  .sch-sub{font-size:12.5px;margin-bottom:8px}
+  .sch-table{font-size:13px}
+  .sch-table--4{font-size:12px}
+  .sch-table th,.sch-table--4 th{padding:6px 10px}
+  .sch-table td,.sch-table--4 td{padding:5px 10px}
+  .sch-note{font-size:11.5px;margin-top:8px}
+  .chips{gap:6px}
+  .chips li{font-size:12px;padding:3px 10px}
+
+  /* placements */
+  .section--navy.section{padding:22px 0}
+  #placements>.wrap{padding:18px 20px}
+  #placements .head{margin-bottom:12px}
+  #placements .place{margin-bottom:16px;gap:12px}
+  .place__big{padding:10px 8px}
+  .place__big strong{font-size:1.5rem}
+  .place__big span{font-size:12.5px}
+  .logos__title{font-size:11.5px;margin-bottom:8px}
+  #placements .logos{padding:10px;gap:8px}
+  #placements .logos li{aspect-ratio:206/60;padding:4px 8px;font-size:12px}
+  #placements .logos img{max-height:28px}
+  #placements .logos__title--more{margin-top:14px}
+  #placements .note{margin:10px 0}
+  #placements .btn{padding:8px 18px;font-size:13px}
+
+  /* campus */
+  .gallery{grid-auto-rows:130px;gap:10px}
+  .g figcaption{padding:24px 12px 8px;font-size:12.5px}
+  .g figcaption::before{margin-bottom:4px}
+  .pills:not(.pills--plain){margin:12px 0 0;gap:8px}
+  .pills:not(.pills--plain) li{font-size:12px;padding:4px 12px}
+
+  /* location */
+  #location address,#location p{font-size:13.5px;margin-bottom:8px}
+  #location .btn{padding:8px 18px;font-size:13px}
+  #location .campus-grid{gap:10px}
+  #location .campus-grid .card{padding:11px 16px}
+  #location .campus-grid h3{font-size:1rem;margin-bottom:3px}
+  #location .campus-grid address,#location .campus-grid p{font-size:12.5px;margin-bottom:2px}
+
+  /* testimonials */
+  .quote blockquote{font-size:13px;line-height:1.55;margin-bottom:10px}
+  .quote figcaption{padding-top:9px}
+  .quote .av{width:40px;height:40px;font-size:12.5px}
+  .quote strong{font-size:13.5px}
+  .quote::before{font-size:3.8rem;top:26px}
+
+  /* admission */
+  #admission .admit .card{padding:18px}
+  #admission .admit h3{font-size:1.2rem;margin-bottom:10px}
+  #admission .admit .list li{padding:8px 12px 8px 38px;margin-bottom:8px}
+  #admission .admit .list li::before{left:13px;top:11px}
+  #admission .center{margin-top:16px}
+  #admission .center .btn{padding:9px 20px;font-size:13px}
+
+  /* FAQ */
+  #faq>.wrap{max-width:820px}
+  #faq .h2{margin-bottom:12px}
+  .faq{margin-bottom:7px;padding:0 16px;border-radius:10px}
+  .faq summary{padding:8px 0;font-size:13.5px}
+  .faq summary::after{width:23px;height:23px;font-size:1.05rem}
+  .faq p{font-size:13px;line-height:1.55;padding-bottom:11px}
+
+  /* final call to action + footer */
+  .cta{padding:22px 0}
+  .cta__in{padding:20px 26px;gap:30px}
+  .cta h2{font-size:clamp(1.3rem,2.1vw,1.65rem)}
+  .cta p{font-size:13.5px}
+  .cta__contact{margin-top:8px;gap:2px}
+  .cta .formcard--mini{padding:14px 16px}
+  .cta .formcard--mini h2{font-size:1.05rem;margin-bottom:8px}
+  .cta .formcard--mini input[type=text],.cta .formcard--mini input[type=tel],.cta .formcard--mini input[type=email]{padding:7px 11px;margin-bottom:7px}
+  .cta .formcard--mini .phone{margin-bottom:7px}
+  .cta .lead-form .btn--accent{min-height:38px;padding:7px 18px}
+  .cta .secure{margin-top:7px}
+  .footer{padding:26px 0 12px;font-size:12.5px}
+  .footer__in{padding-bottom:14px}
+  .footer__legal{padding-top:10px;font-size:11.5px}
+  .footer__legal p{margin-bottom:6px}
+}
+/* two-column layouts only: a shorter photo beside the "about" text */
+@media(min-width:1021px){
+  #why .split{grid-template-columns:.75fr 1.25fr}
+  #why .media--tall{aspect-ratio:4/4.1}
+}
+@media(max-width:640px){
+  .section{padding:26px 0}
+  .head{margin-bottom:16px}
+  .h2{font-size:1.2rem}
+  .card{padding:13px}
+  .accred li{padding:7px 6px;gap:4px}
+  .accred__logo{height:40px}
+  .accred__logo img{max-height:36px}
+  #why .split{gap:24px}
+  #why .media--tall{aspect-ratio:4/3.6}
+  #why .feature-list{margin:14px 0 16px;gap:10px}
+  #why .feature-list li{padding:10px}
+  .hl{gap:9px;margin-top:20px}
+  .hl>div{padding:11px 8px 10px}
+  .hl>div::before{width:40px;height:40px;margin-bottom:6px}
+  .hl>div::after{top:21px;width:20px;height:20px;margin-left:-10px}
+  .hl strong{font-size:1.05rem}
+  .hl span{font-size:11.5px}
+  .list li,.spec .list li{font-size:13px;margin-bottom:4px}
+  #placements .logos li{aspect-ratio:206/66}
+  #placements .logos img{max-height:24px}
+  .faq summary{padding:11px 0;font-size:13.5px}
+  .faq{margin-bottom:8px}
+}
+.spec .pills{margin-bottom:9px}
+.cta__in::before{left:-230px;bottom:-270px}
+/* recruiter logo tiles must shrink to fit narrow screens */
+#placements .logos li{min-width:0}
+@media(max-width:640px){#placements .logos{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* =====================================================================
+   BIGGER ENQUIRY FORM (top of page). Delete this block to go back.
+   ===================================================================== */
+.hero .formcard{padding:0 28px 18px;border:1px solid #dce5f6;border-radius:18px;box-shadow:0 30px 60px -24px rgba(7,29,78,.45),0 4px 14px rgba(7,29,78,.08)}
+
+/* navy header holding the brochure link */
+.hero .brochure-btn{margin:-1px -29px 16px;padding:15px 18px;border:0;border-bottom:4px solid var(--gold);border-radius:18px 18px 0 0;background:linear-gradient(120deg,var(--navy),var(--navy-d));color:#fff;font-size:15.5px;font-weight:800;letter-spacing:.01em}
+.hero .brochure-btn .i{width:19px;height:19px;color:var(--gold)}
+.hero .brochure-btn:hover{background:var(--navy-d);color:var(--gold)}
+.hero .brochure-btn:focus-visible{outline:3px solid var(--gold);outline-offset:-9px}
+
+.hero .progress{height:6px;margin-bottom:10px}
+.hero .formcard__badge{margin-bottom:10px;padding:4px 12px;font-size:11.5px}
+
+/* larger fields */
+.hero .lead-form label{margin-bottom:11px;font-size:13.5px;line-height:1.4}
+.hero .lead-form input[type=text],.hero .lead-form input[type=tel],.hero .lead-form input[type=email],.hero .lead-form select{min-height:48px;margin-top:5px;padding:10px 14px;font-size:16px;border-radius:10px}
+.hero .lead-form input[name=name],.hero .lead-form input[name=email],.hero .lead-form input[name=city]{padding-left:44px;background-repeat:no-repeat;background-position:14px center;background-size:19px}
+.hero .lead-form input[name=name]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7ba3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c0-4 3.6-6 8-6s8 2 8 6'/%3E%3C/svg%3E")}
+.hero .lead-form input[name=email]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7ba3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='m3 7 9 6 9-6'/%3E%3C/svg%3E")}
+.hero .lead-form input[name=city]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7ba3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.400 7 11 7 11z'/%3E%3Ccircle cx='12' cy='10' r='2.5'/%3E%3C/svg%3E")}
+.hero .phone{margin-top:5px}
+.hero .phone__cc{padding:0 15px;font-size:15.5px;border-radius:10px 0 0 10px}
+.hero .lead-form .phone input[type=tel]{border-radius:0 10px 10px 0}
+.hero .lead-form .consent{margin-bottom:2px;font-size:12.5px!important;line-height:1.45}
+.hero .lead-form .consent input{width:17px;height:17px}
+
+/* main button and reassurance line */
+.hero .lead-form .btn--accent{min-height:52px;padding:10px 20px;font-size:17px;border-radius:12px}
+.hero .perks{justify-content:center;gap:4px 22px;margin-top:12px;padding-top:11px;border-top:1px solid #e6ecf8;font-size:12.5px}
+
+@media(min-width:1021px){.hero__in{grid-template-columns:minmax(0,1fr) 430px}}
+@media(min-width:641px) and (max-width:1020px){.hero .formcard{width:100%;max-width:520px;justify-self:center}}
+@media(max-width:640px){
+  .hero .formcard{padding:0 16px 14px}
+  .hero .brochure-btn{margin:-1px -17px 14px;padding:13px 12px;font-size:14.5px}
+  .hero .perks{gap:4px 14px;font-size:12px}
+}
+
+/* =====================================================================
+   NEW HERO: full campus photo, navy overlay, big headline, bright form.
+   Delete this block to go back to the light hero.
+   ===================================================================== */
+.hero{padding:34px 0 76px;color:#fff;background:var(--navy-d);border-bottom:5px solid var(--gold)}
+.hero .hero__bg,.hero .hero__shade{position:absolute;inset:0;width:100%;height:100%;margin:0;border-radius:0}
+.hero .hero__bg{z-index:-2;object-fit:cover;object-position:center 38%}
+.hero .hero__shade{z-index:-1;background:radial-gradient(560px 340px at 0 100%,rgba(255,196,36,.2),transparent 70%),linear-gradient(96deg,rgba(5,20,56,.95) 0%,rgba(7,29,78,.86) 42%,rgba(11,42,107,.5) 70%,rgba(11,42,107,.24) 100%)}
+.hero .hero__in{align-items:center;margin-top:0}
+.hero .hero__copy{max-width:580px}
+
+/* headline */
+.hero h1{margin:0;color:var(--gold);font-size:17px;font-weight:800;letter-spacing:.16em}
+.hero h1 em{display:block;max-width:11em;margin-top:12px;background:none;-webkit-text-fill-color:#fff;color:#fff;font-size:clamp(2.5rem,5vw,4.1rem);font-weight:800;line-height:1.06;letter-spacing:-.03em;text-wrap:balance}
+.hero h1::after{content:"";display:block;width:270px;max-width:70%;height:18px;margin:8px 0 0;border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 270 18' preserveAspectRatio='none'%3E%3Cpath d='M4 13C60 4 150 2 266 8' fill='none' stroke='%23ffc424' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat left center/100% 100%}
+
+/* the three points as large numbers */
+.hero .ticks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;justify-items:stretch;margin:20px 0 24px;padding:16px 0;border-top:1px solid rgba(255,255,255,.2);border-bottom:1px solid rgba(255,255,255,.2)}
+.hero .ticks li{display:flex;flex-direction:column;gap:3px;margin:0;padding:0 16px;background:none;border:0;border-left:1px solid rgba(255,255,255,.2);border-radius:0;box-shadow:none;color:#dbe6ff;font-size:13px;font-weight:600;line-height:1.35}
+.hero .ticks li:first-child{padding-left:0;border-left:0}
+.hero .ticks li::before{display:none}
+.hero .ticks b{order:-1;color:var(--gold);font-size:clamp(1.5rem,2.5vw,2rem);font-weight:800;line-height:1.1;white-space:nowrap}
+
+/* second button: outlined, so the form button stays the main one */
+.hero .hero__ctas .btn{padding:12px 28px;background:transparent;border:2px solid rgba(255,255,255,.75);box-shadow:none;color:#fff;font-size:15px}
+.hero .hero__ctas .btn:hover{background:#fff;border-color:#fff;color:var(--navy)}
+
+/* form card */
+.hero .formcard{padding:0 28px 18px;border:0;border-radius:20px;box-shadow:0 0 0 7px rgba(255,255,255,.18),0 40px 70px -26px rgba(0,0,0,.7)}
+.hero .brochure-btn{margin:0 -28px 16px;padding:13px 18px;gap:10px;border:0;border-radius:20px 20px 0 0;background:linear-gradient(100deg,#fff3c4,#ffe28a);color:var(--navy)}
+.hero .brochure-btn .i{width:30px;height:30px;padding:7px;border-radius:50%;background:var(--navy);color:var(--gold)}
+.hero .brochure-btn:hover{background:linear-gradient(100deg,#ffe89c,#ffd65c);color:var(--navy)}
+.hero .brochure-btn:focus-visible{outline:3px solid var(--navy);outline-offset:-7px}
+.hero .lead-form input[type=text],.hero .lead-form input[type=tel],.hero .lead-form input[type=email],.hero .lead-form select{background-color:#f4f7fe;border-color:#cbd7ef}
+.hero .lead-form input:focus,.hero .lead-form select:focus{background-color:#fff;border-color:var(--blue)}
+.hero .lead-form .btn--accent{min-height:56px;background:linear-gradient(180deg,#ffd34f,#ffb700);box-shadow:0 14px 24px -12px rgba(224,150,0,.95);color:#0a1f52;font-size:18px;font-weight:800}
+.hero .lead-form .btn--accent:hover{background:linear-gradient(180deg,#ffdb6b,#ffbf14)}
+.hero .perks{color:#1d6a43;font-weight:700}
+
+@media(max-width:1020px){
+  .hero{padding:30px 0 66px}
+  .hero .hero__shade{background:linear-gradient(180deg,rgba(5,20,56,.7),rgba(7,29,78,.9) 40%,rgba(5,20,56,.96))}
+  .hero .hero__in{gap:24px}
+  .hero .hero__copy{max-width:600px;width:100%;justify-self:center;text-align:center}
+  .hero h1 em{margin-left:auto;margin-right:auto}
+  .hero h1::after{margin-left:auto;margin-right:auto}
+  .hero .ticks{margin-bottom:0}
+  .hero .ticks li:first-child{padding-left:16px}
+  .hero__ctas{justify-content:center;margin-top:20px}
+}
+@media(max-width:640px){
+  .hero{padding:18px 0 52px}
+  .hero .hero__in{gap:18px}
+  .hero h1{font-size:12.5px}
+  .hero h1 em{margin-top:6px;font-size:2rem}
+  .hero h1::after{width:170px;height:11px;margin-top:4px}
+  .hero .ticks{display:grid;margin-top:10px;padding:9px 0}
+  .hero .ticks li,.hero .ticks li:first-child{padding:0 6px;font-size:10.5px;line-height:1.3}
+  .hero .ticks b{font-size:1.15rem}
+  .hero .formcard{padding:0 16px 14px;box-shadow:0 0 0 4px rgba(255,255,255,.18),0 26px 44px -22px rgba(0,0,0,.7)}
+  .hero .brochure-btn{margin:0 -16px 13px;padding:10px 12px}
+}
+
+/* =====================================================================
+   BROCHURE DOWNLOAD BUTTONS (highlighted) and the "fill the form" notice
+   ===================================================================== */
+.prog a.btn.btn--brochure{display:flex;align-items:center;justify-content:center;gap:9px;background:linear-gradient(180deg,#ffd34f,#ffb700);border:2px solid #f0a800;color:#0a1f52;font-size:15.5px;font-weight:800;animation:brochure-glow 2.2s ease-out infinite}
+.prog a.btn.btn--brochure:hover{background:linear-gradient(180deg,#ffdc70,#ffc21f);border-color:var(--navy)}
+.prog a.btn.btn--brochure::before{content:"";flex:none;width:21px;height:21px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12m-5-5 5 5 5-5M4 21h16'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12m-5-5 5 5 5-5M4 21h16'/%3E%3C/svg%3E") center/contain no-repeat}
+@keyframes brochure-glow{0%{box-shadow:0 0 0 0 rgba(255,183,0,.75)}70%,100%{box-shadow:0 0 0 9px rgba(255,183,0,0)}}
+@media(prefers-reduced-motion:reduce){.prog a.btn.btn--brochure{animation:none;box-shadow:0 0 0 4px rgba(255,183,0,.3)}}
+
+#enquire{scroll-margin-top:84px}
+.hero .dl-note{margin:0 0 12px;padding:10px 12px;border:1.5px solid #b9cdf6;border-radius:10px;background:#e8f0ff;color:var(--navy);font-size:13.5px;font-weight:700;line-height:1.45}
+.hero .formcard.is-asking{box-shadow:0 0 0 6px var(--gold),0 40px 70px -26px rgba(0,0,0,.7)}
+
+/* =====================================================================
+   BLINKING ADMISSIONS LINE (top bar) : red <-> white
+   ===================================================================== */
+.topbar span{font-weight:700;animation:topbar-blink .4s step-end infinite!important}
+@keyframes topbar-blink{0%,100%{color:#ff4d4d}50%{color:#fff}}
+/* kept blinking on purpose, even when the computer is set to reduce motion */
+
+/* =====================================================================
+   "LEARN BY DOING" CARDS : a different colour for each
+   ===================================================================== */
+#why .feature-list li{--c:#1d5bd8;--bg:#e9f1ff;background:var(--bg);border:1.5px solid var(--c)}
+#why .feature-list li:nth-child(2){--c:#b8480a;--bg:#fff0e4}
+#why .feature-list li:nth-child(3){--c:#0b7a52;--bg:#e5f7ee}
+#why .feature-list li:nth-child(4){--c:#6d28d9;--bg:#f2ebff}
+#why .feature-list li .ico{background:var(--c);color:#fff}
+#why .feature-list li h3{color:var(--c)}
+
+/* =====================================================================
+   LOCATION : Airport Campus and Corporate Office as two matching boxes
+   ===================================================================== */
+#location .split-map{grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+#location .campus-grid{grid-template-columns:1fr;margin-top:0}
+#location .split-map>div:first-child,
+#location .campus-grid .card{background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:14px;box-shadow:var(--shadow);padding:22px 24px}
+#location .split-map>div:first-child .h2::before{display:none}
+#location .split-map>div:first-child h2,
+#location .campus-grid .card h3{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.3rem;font-weight:800;line-height:1.3;color:var(--navy);margin:0 0 10px}
+#location .split-map>div:first-child address,
+#location .split-map>div:first-child p,
+#location .campus-grid .card address,
+#location .campus-grid .card p{font-size:14.5px;line-height:1.6;margin:0 0 10px}
+#location .split-map>div:first-child address,
+#location .campus-grid .card address{color:var(--muted)}
+#location .split-map>div:first-child .btn{margin-top:4px}
+@media(max-width:1020px){#location .split-map{grid-template-columns:1fr;gap:12px}}
+@media(max-width:640px){
+  #location .split-map>div:first-child,#location .campus-grid .card{padding:15px 16px}
+  #location .split-map>div:first-child h2,#location .campus-grid .card h3{font-size:1.1rem}
+  #location .split-map>div:first-child address,#location .split-map>div:first-child p,#location .campus-grid .card address,#location .campus-grid .card p{font-size:13.5px}
+}
+
+/* Placements section: brochure download button beside "Unlock Placement Details" */
+#placements .btn--placement{background:#fff;border:2px solid #fff;color:var(--navy);margin-left:12px}
+#placements .btn--placement:hover{background:#ffe9a8;border-color:var(--gold)}
+@media(max-width:640px){#placements .btn--placement{margin:10px 0 0}}
+
+/* =====================================================================
+   CAMPUS VIDEO : same size as the big campus photo, beside it
+   ===================================================================== */
+.g--video{background:#0a1d4d}
+.g--video video{display:block;width:100%;height:100%;object-fit:cover;background:#0a1d4d}
+
+/* Campus video: tall enough to show the whole picture (the video is 16:9) */
+@media(min-width:1021px){#campus .gallery{grid-auto-rows:clamp(120px,calc(14.06vw - 13.5px),141px)}}
+@media(min-width:761px) and (max-width:1020px){
+  #campus .gallery{grid-auto-rows:minmax(180px,auto)}
+  #campus .g--video{grid-row:auto;height:auto;aspect-ratio:16/9}
+  #campus .g:not(.g--video) img{position:absolute;left:0;top:0}
+}
+@media(max-width:760px){.g--video video{object-fit:contain}}
+
+/* =====================================================================
+   FEE TABLE : lower half blurred until the enquiry form is filled
+   ===================================================================== */
+.fees.is-locked tbody tr:nth-child(n+8) td{filter:blur(6px);opacity:.75;user-select:none;pointer-events:none}
+.fees:not(.is-locked) .fees-gate{display:none}
+.fees tbody tr.fees-gate:hover td{background:linear-gradient(180deg,#fffdf4,#fff2c8)}
+.fees .fees-gate td{padding:0;background:linear-gradient(180deg,#fffdf4,#fff2c8);border-top:2px dashed var(--gold);border-bottom:2px dashed var(--gold)}
+.fees-gate__in{display:flex;align-items:center;justify-content:center;gap:10px 16px;flex-wrap:wrap;padding:14px 16px;text-align:center;font-weight:700;color:var(--navy)}
+.fees-gate__in .btn{white-space:nowrap}
+
+/* =====================================================================
+   PLAIN, PRINTED-PROSPECTUS FEEL  (delete this whole block to go back to the earlier look)
+   flat colours, thin lines, small corners, no glow or gradient decoration,
+   normal-case labels, serif headings, left-aligned section titles
+   ===================================================================== */
+:root{--r:6px;--shadow:none}
+
+/* headings use the same sans-serif as the rest of the page */
+h1,h2,.h2,.hero h1 em{font-weight:800;letter-spacing:-.01em}
+.h2{line-height:1.2}
+
+/* no decorative bar above titles, titles start at the left edge */
+.h2::before,.head .h2::before,#placements .head .h2::before,#faq .h2::before{display:none!important}
+.head{text-align:left}
+.head .h2,.head .muted,.head--center .h2,.head--center .muted{margin-left:0;margin-right:0}
+.head .muted{max-width:70ch}
+#faq .h2{margin-left:0;margin-right:0}
+
+/* labels in normal case, no wide letter-spacing */
+.formcard__badge,.eyebrow,.tag,.prog__fee span,.fees tr.sub td,.logos__title,.trust__lead,.spec h3 small,.cert__tag,.sch-badge,.inl,.hero .formcard__badge{text-transform:none!important;letter-spacing:0!important}
+.hero h1{letter-spacing:.01em!important}
+.trust__lead{justify-content:flex-start;margin-bottom:12px}
+.trust__lead::before,.trust__lead::after{display:none}
+.formcard__badge{background:none!important;padding:0!important;color:var(--muted)!important;font-weight:600!important;font-size:13px!important}
+
+/* corners and shadows */
+.card,.prog,.spec,.stats__in,.table-wrap,.faq,.quote,.hl>div,.accred li,.logos li,.g,.media,.float-badge,.dl-note,.cta__in,#placements>.wrap,.admit .card,.sch-card,.record,.award,.lead-form input,.lead-form select,.phone,.phone__cc,.pills li,.tag,.brochure-btn,.hero .brochure-btn,.header__cta,.fees-gate td{border-radius:6px!important}
+.hero .formcard{border-radius:8px!important}
+.hero .brochure-btn{border-radius:8px 8px 0 0!important}
+.card,.stats__in,.hl>div,.accred li,.logos li,.table-wrap,.faq,.quote,.g,.prog,.spec{box-shadow:none!important}
+.card,.hl>div,.accred li,.logos li,.quote,.faq,.table-wrap{border:1px solid #d9e0ee}
+.stats__in{border:1px solid #d9e0ee;border-bottom:3px solid var(--navy)}
+.g{box-shadow:none}
+
+/* program cards: white, one navy rule on top instead of three colours and a tint */
+.prog,.spec{background:#fff!important;border-top:3px solid var(--navy)!important;transition:none}
+.prog:hover,.spec:hover{transform:none}
+.prog__fee{background:var(--navy)!important;border-radius:4px!important}
+
+/* stats strip: figures only, no icon circles */
+.stats__in>div::before,.stats__in>div::after{display:none!important}
+
+/* buttons: flat, square-ish, no glow, no pulse */
+.btn,.header .btn,.hero .lead-form .btn--accent,.prog a.btn.btn--brochure,.hero__ctas .btn,#placements .btn--placement{border-radius:4px!important;box-shadow:none!important;animation:none!important;text-shadow:none}
+.btn--accent,.hero .lead-form .btn--accent,.prog a.btn.btn--brochure{background:var(--gold)!important;border:0!important;color:#1b1500!important}
+.btn--accent:hover,.hero .lead-form .btn--accent:hover,.prog a.btn.btn--brochure:hover{background:var(--gold-d)!important}
+.btn--primary{background:var(--navy)}
+.hero .lead-form .btn--accent{min-height:50px}
+.hero .formcard.is-asking{box-shadow:0 0 0 3px var(--gold)}
+
+/* hero: no swoosh under the headline, plain white figures */
+.hero h1::after{display:none!important}
+.hero .ticks b{color:#fff!important;font-weight:800}
+.hero .hero__shade{background:linear-gradient(96deg,rgba(5,20,56,.9),rgba(7,29,78,.72) 60%,rgba(5,20,56,.55))}
+
+/* fee table gate: plain bar */
+.fees .fees-gate td{background:#fff8e1;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold)}
+.fees tbody tr.fees-gate:hover td{background:#fff8e1}
+
+/* placements panel and final call-to-action: solid navy */
+#placements>.wrap,.cta__in{background:var(--navy)!important;box-shadow:none!important;border-radius:6px!important}
+.footer{background:var(--navy-d)}
+
+/* Programme cards on tablets: three equal cards side by side, or one under another, never one wide + two half-width */
+@media(min-width:900px) and (max-width:1020px){
+  #programs .grid2{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  #programs .grid2>.prog--mba{grid-column:auto}
+  #programs .prog__fee{min-height:6.6rem}
+}
+@media(min-width:761px) and (max-width:899px){
+  #programs .grid2{grid-template-columns:1fr}
+  #programs .grid2>.prog--mba{grid-column:auto}
+}
+
+/* Hero badge "PGDM NextGen Flagship": solid white tag with a green status dot */
+.hero .chip{background:#fff;border:0;border-left:4px solid var(--gold);border-radius:4px!important;padding:8px 16px 8px 14px;gap:10px;color:var(--navy);font-size:14.5px;font-weight:700;letter-spacing:.01em;box-shadow:0 6px 16px -8px rgba(0,0,0,.5)}
+.hero .chip .dot{width:9px;height:9px;background:#19b45b;box-shadow:0 0 0 4px rgba(25,180,91,.2)}
+@media(max-width:640px){.hero .chip{font-size:12.5px;padding:6px 12px 6px 11px}}
+
+/* =====================================================================
+   ONE FONT AND ONE SIZE SCALE FOR THE WHOLE PAGE  (delete this block to go back)
+   section titles 26px | card titles 17px | text 14.5px | small print 12.5px | buttons 15px
+   (the big headline in the top banner and the large figures like fees and stats keep their own size)
+   ===================================================================== */
+:root{--fs-h2:26px;--fs-h3:17px;--fs-body:14.5px;--fs-small:12.5px;--fs-btn:15px;--fs-fig:24px}
+body,body *{font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif!important}
+
+/* text */
+body :where(p,li,td,th,label,summary,address,option,input,select,textarea,dd,dt,figcaption){font-size:var(--fs-body)!important;line-height:1.55}
+/* titles */
+.h2,h2{font-size:var(--fs-h2)!important;line-height:1.2}
+h3,.sch-h{font-size:var(--fs-h3)!important;line-height:1.3}
+/* small print, labels and chips */
+small,.note,.sch-note,.trust__lead,.accred__txt,.logos__title,.formcard__badge,.hero .perks,.hero .perks li,.consent,.hero .lead-form .consent,
+.pills li,.chips li,.logos--names li,.tag,.stats__in span,.hl span,.topbar,.topbar span,th small,td small,.footer small,.footer .legal,.fees .tbd small,.dl-note,.float-badge span{font-size:var(--fs-small)!important}
+/* buttons */
+.btn,button.btn,.brochure-btn,.hero .brochure-btn,.header .btn,.hero .lead-form .btn--accent,.prog a.btn.btn--brochure,#placements .btn--placement{font-size:var(--fs-btn)!important}
+
+/* the rest: menu, phone prefix, quotes, small labels inside cards, and the big figures */
+.nav a,.header__tel,.phone__cc,.quote blockquote,.quote strong{font-size:var(--fs-body)!important}
+.header .btn{white-space:nowrap;padding-left:16px;padding-right:16px}
+.header__in{gap:16px}
+.nav{gap:16px}
+@media(min-width:1021px) and (max-width:1160px){.header__in{gap:10px}.nav{gap:11px}.header .btn{padding-left:12px;padding-right:12px}}
+.band span,.prog__fee span{font-size:var(--fs-small)!important}
+.stats__in strong,.prog__fee strong,.place__big strong,.record__row strong{font-size:var(--fs-fig)!important}
+.hl strong,.band strong{font-size:var(--fs-h3)!important}
+
+@media(max-width:640px){
+  :root{--fs-h2:22px;--fs-h3:16px;--fs-body:14px;--fs-small:12px;--fs-btn:14.5px;--fs-fig:22px}
+}

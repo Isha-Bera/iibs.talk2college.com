@@ -1,0 +1,76 @@
+Options -Indexes -MultiViews
+ServerSignature Off
+DirectoryIndex index.html
+
+# ===== SECURITY =====
+# Hidden files and folders (.git holds the whole code history and passwords; also .env, .vscode)
+RedirectMatch 404 /\.(?!well-known(/|$))
+# Libraries are only for the server
+RedirectMatch 404 ^/(.*/)?vendor/
+# Settings, helper scripts, spreadsheets, logs and backup copies can never be opened in a browser
+<FilesMatch "(?i)(^(config|brochure|set-domain)\.php$|^composer\.(json|lock)$|\.(env|cmd|bat|sh|csv|sql|log|bak|old|orig|swp|ini|yml|yaml|md|zip)$|~$)">
+  Require all denied
+</FilesMatch>
+# Security headers
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  # Other websites cannot put this site inside a frame to trick visitors into clicking
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Content-Security-Policy "frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  # Once a browser has used HTTPS, it always uses HTTPS
+  Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS
+  Header always unset X-Powered-By
+  Header unset X-Powered-By
+</IfModule>
+
+# Compression
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain application/javascript application/json image/svg+xml
+</IfModule>
+
+# Browser caching (faster page = better Google Ads Quality Score)
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+</IfModule>
+
+# Force HTTPS on the live site (skipped on localhost) - good for SEO and trust
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Second lock on the private data folder (leads, applications, brochures)
+  RewriteRule ^data(/|$) - [F]
+
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:\d+)?$ [NC]
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # One address for the home page, so Google does not split the ranking between copies
+  RewriteCond %{THE_REQUEST} ^[A-Z]+\s(/(?:[^?\s]*/)?)index\.html[?\s]
+  RewriteRule ^index\.html$ %1 [R=301,L]
+
+  # Clean link for the online application form: /application-form shows apply.html.
+  # Older forms of the address are redirected to it. THE_REQUEST is what the browser
+  # asked for, so the internal rewrite below cannot cause a redirect loop.
+  RewriteCond %{THE_REQUEST} ^[A-Z]+\s(/(?:[^?\s]*/)?)(?:apply(?:\.html)?/?|application-form/)[?\s]
+  RewriteRule ^(?:apply(?:\.html)?|application-form)/?$ %1application-form [R=301,L]
+  RewriteRule ^application-form$ apply.html [L]
+</IfModule>
+
+AddType image/webp .webp
+AddDefaultCharset UTF-8
+AddType font/woff2 .woff2
+<IfModule mod_expires.c>
+  ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+<IfModule mod_headers.c>
+  <FilesMatch "\.(woff2|webp|png|jpg)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
